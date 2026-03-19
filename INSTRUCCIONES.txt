@@ -1,0 +1,118 @@
+# ══════════════════════════════════════════════════
+# ELEKTRA VENDEDOR PRO — Instrucciones PWA
+# ══════════════════════════════════════════════════
+
+## PASO 1 — Archivos que debes copiar a tu carpeta
+
+Copia estos 5 archivos a la misma carpeta donde están
+tu index.html y mensaje.html:
+
+  ✅ manifest.json
+  ✅ sw.js
+  ✅ icon-192.png
+  ✅ icon-512.png
+
+Tu carpeta debe quedar así:
+  📁 elektra/
+     index.html       ← ya lo tienes
+     mensaje.html     ← ya lo tienes
+     manifest.json    ← NUEVO
+     sw.js            ← NUEVO
+     icon-192.png     ← NUEVO
+     icon-512.png     ← NUEVO
+
+
+## PASO 2 — Agregar 3 líneas a index.html
+
+Abre index.html con el Bloc de Notas (clic derecho → Abrir con → Bloc de notas).
+
+Busca esta línea (está cerca del inicio, dentro de <head>):
+  <meta name="viewport" ...>
+
+Justo DESPUÉS de esa línea, pega esto:
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#E8002D">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+Luego busca la etiqueta </body> (está al final del archivo)
+y justo ANTES de ella pega esto:
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+
+Guarda el archivo.
+
+
+## PASO 3 — Hacer lo mismo en mensaje.html
+
+Abre mensaje.html y repite exactamente el mismo proceso:
+
+Después de <meta name="viewport" ...> pega:
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#E8002D">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+Antes de </body> pega:
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+
+Guarda el archivo.
+
+
+## PASO 4 — Subir a Netlify (gratis, sin cuenta de pago)
+
+1. Ve a https://netlify.com
+2. Crea una cuenta gratis (con tu correo o Google)
+3. Una vez dentro, verás una zona que dice
+   "Drag and drop your site folder here"
+4. Arrastra TODA tu carpeta elektra/ ahí
+5. Netlify te da un link tipo: https://nombre-random.netlify.app
+   (puedes cambiarlo a algo como https://elektra-kalleres.netlify.app)
+
+¡Listo! Ya tienes tu app en internet.
+
+
+## PASO 5 — Instalar en celular (Android)
+
+1. Abre Chrome en tu celular
+2. Entra a tu link de Netlify
+3. Aparecerá un banner abajo que dice
+   "Agregar Elektra Pro a la pantalla de inicio"
+4. Toca "Instalar" o "Agregar"
+5. Ya tienes el ícono rojo de Elektra en tu escritorio
+
+Si no aparece el banner automático:
+- Toca los 3 puntos (⋮) arriba a la derecha
+- Selecciona "Agregar a pantalla de inicio"
+
+
+## PASO 6 — Instalar en iPhone
+
+1. Abre Safari (importante: debe ser Safari, no Chrome)
+2. Entra a tu link de Netlify
+3. Toca el botón de compartir (el cuadro con flecha ↑)
+4. Baja y toca "Agregar a pantalla de inicio"
+5. Ponle nombre "Elektra Pro" y toca "Agregar"
+
+
+## PASO 7 — Compartir con tus vendedores
+
+Solo mándales el link de Netlify por WhatsApp.
+Ellos entran desde su celular y hacen los pasos 5 o 6
+según su teléfono. Cada quien la instala una vez
+y ya la tienen como app.
+
+Cada vez que actualices los archivos en Netlify,
+todos ven los cambios automáticamente sin reinstalar.
+
+
+══════════════════════════════════════════════════
+¿Dudas? El proceso completo tarda menos de 15 minutos.
+══════════════════════════════════════════════════

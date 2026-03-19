@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#E8002D">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+<title>Elektra — Bienvenida Cliente</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rojo:#E8002D; --rojo-dark:#b5001f; --rojo-light:#fff0f2;
+  --oro:#b87000; --bg:#f0f1f4; --bg2:#ffffff; --bg3:#f4f5f7;
+  --border:#e2e4ea; --text:#12131a; --muted:#7a7f8e;
+  --green:#00963e; --green-light:#e8f7ef;
+  --blue:#0057b7; --blue-light:#e8f0fe;
+  --purple:#7c3aed; --purple-light:#f8f0ff;
+  --radius:14px; --radius-sm:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100dvh;-webkit-font-smoothing:antialiased}
+
+header{background:#fff;border-bottom:2.5px solid var(--rojo);padding:0 16px;height:56px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.logo-badge{background:var(--rojo);color:white;font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;padding:5px 12px;border-radius:5px;flex-shrink:0}
+header h1{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2.5px;flex:1}
+.btn-header-nav{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:rgba(232,0,45,.1);color:var(--rojo);font-size:20px;text-decoration:none;transition:all .2s;cursor:pointer;border:none;padding:0}
+
+main{max-width:520px;margin:0 auto;padding:20px 14px 100px;display:flex;flex-direction:column;gap:14px}
+
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.section-label{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;color:var(--rojo);text-transform:uppercase;margin-bottom:14px}
+
+.field-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field-group:last-child{margin-bottom:0}
+label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+input[type=text],input[type=tel]{background:var(--bg3);border:1.5px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;padding:12px 14px;border-radius:var(--radius-sm);transition:border-color .2s;width:100%;-webkit-appearance:none}
+input:focus{outline:none;border-color:var(--rojo);box-shadow:0 0 0 3px rgba(232,0,45,.1);background:white}
+input::placeholder{color:#bbb}
+textarea{background:var(--bg3);border:1.5px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;padding:12px 14px;border-radius:var(--radius-sm);transition:border-color .2s;width:100%;resize:none;min-height:88px;line-height:1.6;-webkit-appearance:none}
+textarea:focus{outline:none;border-color:var(--rojo);box-shadow:0 0 0 3px rgba(232,0,45,.1);background:white}
+textarea::placeholder{color:#bbb}
+.field-hint{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;font-style:italic}
+
+.chips-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.chip-btn{background:white;border:1.5px solid var(--border);color:var(--muted);font-size:12px;font-weight:600;padding:10px 12px;border-radius:var(--radius-sm);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;text-align:left;display:flex;align-items:center;gap:7px;-webkit-appearance:none}
+.chip-btn:hover{border-color:var(--rojo);color:var(--rojo);background:var(--rojo-light)}
+.chip-btn.active{border-color:var(--rojo);color:var(--rojo);background:var(--rojo-light)}
+.chip-ico{font-size:15px;flex-shrink:0}
+
+.firmante-select{display:flex;gap:8px;flex-wrap:wrap}
+.firm-btn{background:white;border:1.5px solid var(--border);color:var(--muted);font-size:13px;font-weight:600;padding:9px 16px;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;-webkit-appearance:none}
+.firm-btn.active{background:var(--rojo);border-color:var(--rojo);color:white}
+
+.preview-card{overflow:hidden}
+.msg-header{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--border);background:#f8f9fb}
+.msg-header-l{display:flex;align-items:center;gap:8px}
+.wa-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 6px rgba(0,150,62,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.msg-header span{font-size:13px;color:var(--muted);font-weight:500}
+.char-c{font-size:10px;color:#bbb}
+.msg-body{padding:18px 16px;min-height:140px}
+.msg-text{font-size:14px;line-height:1.85;color:#2a2a2a;white-space:pre-wrap}
+.msg-empty{font-size:13px;color:#bbb;text-align:center;padding:28px 0;line-height:1.6}
+.msg-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px;border-top:1px solid var(--border);background:#f8f9fb}
+.btn-a{padding:13px 12px;border-radius:var(--radius-sm);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;text-decoration:none;-webkit-appearance:none}
+.btn-copy{background:white;border:1.5px solid var(--border);color:var(--text)}
+.btn-copy:hover{border-color:var(--rojo);color:var(--rojo);background:var(--rojo-light)}
+.btn-copy.ok{border-color:var(--green);color:var(--green);background:var(--green-light)}
+.btn-wa{background:#25D366;color:white}
+.btn-wa:hover{background:#1aa854}
+.btn-regen{width:100%;background:linear-gradient(135deg,#f8f0ff,#ede8fe);border:1px solid #c4b5fd;color:var(--purple);border-radius:var(--radius-sm);padding:11px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;grid-column:1/-1}
+
+.live-label{font-size:10px;font-weight:700;color:var(--purple);letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:5px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--purple);animation:pulse .9s infinite}
+
+.btn-generar{background:var(--rojo);color:white;border:none;padding:17px;border-radius:var(--radius-sm);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:4px;cursor:pointer;width:100%;transition:all .2s;box-shadow:0 4px 16px rgba(232,0,45,.3);display:none}
+.fab{position:fixed;bottom:16px;left:16px;right:16px;z-index:100;background:var(--rojo);color:white;border:none;border-radius:12px;padding:17px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;cursor:pointer;box-shadow:0 6px 24px rgba(232,0,45,.4);transition:all .2s}
+@media(min-width:560px){.fab{display:none}.btn-generar{display:block}}
+@media(max-width:559px){.btn-generar{display:none!important}.fab{display:block}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">ELEKTRA</div>
+  <h1>Bienvenida Cliente</h1>
+  <a href="index.html" class="btn-header-nav" title="Volver">⬅</a>
+</header>
+
+<main>
+
+  <!-- DATOS BÁSICOS -->
+  <div class="card">
+    <div class="section-label">Datos del Cliente</div>
+    <div class="field-group">
+      <label>Nombre del Cliente</label>
+      <input type="text" id="nombre" placeholder="Ej. María González" autocomplete="off" oninput="actualizar()">
+    </div>
+    <div class="field-group" style="margin-bottom:0">
+      <label>Teléfono WhatsApp <span style="font-size:10px;color:#bbb;font-weight:400;text-transform:none;letter-spacing:0">(Obligatorio)</span></label>
+      <input type="tel" id="telefono" placeholder="10 dígitos" maxlength="15" inputmode="tel" oninput="actualizar()">
+    </div>
+  </div>
+
+  <!-- PROPÓSITO -->
+  <div class="card">
+    <div class="section-label">Para qué quiere el crédito <span style="font-size:10px;color:#bbb;font-weight:400;letter-spacing:0;text-transform:none">(opcional)</span></div>
+    <div class="chips-grid" id="chips-proposito">
+      <button class="chip-btn" data-val="moto" onclick="toggleChip(this)"><span class="chip-ico">🏍️</span> Moto / Movilidad</button>
+      <button class="chip-btn" data-val="hogar" onclick="toggleChip(this)"><span class="chip-ico">🏠</span> Para el hogar</button>
+      <button class="chip-btn" data-val="celular" onclick="toggleChip(this)"><span class="chip-ico">📱</span> Celular / Tablet</button>
+      <button class="chip-btn" data-val="efectivo" onclick="toggleChip(this)"><span class="chip-ico">💵</span> Préstamo efectivo</button>
+    </div>
+    <div class="field-group" style="margin-top:12px;margin-bottom:0">
+      <label>Comentario <span style="font-size:10px;color:#bbb;font-weight:400;text-transform:none;letter-spacing:0">(opcional)</span></label>
+      <textarea id="comentario" placeholder="Ej. quiere un regalo para su mamá, tiene negocio propio, viene referido por un familiar..." rows="3" oninput="actualizar()"></textarea>
+      <div class="field-hint">Solo para personalizar el mensaje — no se guarda en ningún servidor.</div>
+    </div>
+  </div>
+
+  <!-- FIRMANTE -->
+  <div class="card">
+    <div class="section-label">Firmante</div>
+    <div class="firmante-select" id="firmante-opts">
+      <button class="firm-btn active" onclick="setFirmante(this,'Marcos Vladimir')">Marcos Vladimir</button>
+      <button class="firm-btn" onclick="setFirmante(this,'__custom__')">Otro...</button>
+    </div>
+    <input type="text" id="firmante-custom" placeholder="Escribe tu nombre" style="display:none;margin-top:10px" oninput="actualizar()">
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="card preview-card">
+    <div class="msg-header">
+      <div class="msg-header-l">
+        <div class="wa-dot"></div>
+        <span>Vista previa — WhatsApp</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="live-label"><div class="live-dot"></div>En vivo</div>
+        <span class="char-c" id="char-c"></span>
+      </div>
+    </div>
+    <div class="msg-body">
+      <div class="msg-text" id="msg-text" style="display:none"></div>
+      <div class="msg-empty" id="msg-empty">✏️ Escribe el nombre del cliente<br>para ver el mensaje aquí</div>
+    </div>
+    <div class="msg-actions" id="msg-actions" style="display:none">
+      <button class="btn-a btn-copy" id="btn-copy" onclick="copiar()">Copiar</button>
+      <a class="btn-a btn-wa" id="btn-wa" href="#" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <button class="btn-a btn-regen" onclick="regenerar()">🔄 Regenerar variante</button>
+    </div>
+  </div>
+
+  <button class="btn-generar" onclick="regenerar()">REGENERAR VARIANTE</button>
+</main>
+
+<button class="fab" onclick="regenerar()">REGENERAR VARIANTE</button>
+
+<script>
+const MAPS_URL = "https://maps.app.goo.gl/dMn2dhVJg2bq2bBi9";
+let firmante = 'Que tenga un excelente día.';
+let seed = Math.random();
+const $ = id => document.getElementById(id);
+
+const propLabels = {
+  moto:     'una moto o transporte',
+  hogar:    'artículos para el hogar',
+  celular:  'un celular o tablet',
+  efectivo: 'un préstamo en efectivo',
+};
+
+function toggleChip(btn) {
+  btn.classList.toggle('active');
+  actualizar();
+}
+
+function getPropositos() {
+  return [...document.querySelectorAll('#chips-proposito .chip-btn.active')]
+    .map(b => propLabels[b.dataset.val]);
+}
+
+function setFirmante(btn, val) {
+  document.querySelectorAll('.firm-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const custom = $('firmante-custom');
+  if (val === '__custom__') {
+    custom.style.display = 'block';
+    custom.focus();
+    firmante = custom.value.trim() || 'Tu Asesor';
+  } else {
+    custom.style.display = 'none';
+    firmante = val;
+  }
+  actualizar();
+}
+
+// ══════════════════════════════════════════════════
+// GENERADOR — 100% local, sin API, sin costo
+// ══════════════════════════════════════════════════
+function rnd(arr, s) {
+  return arr[Math.floor(s * 997 + 0.01) % arr.length];
+}
+
+function generarMensaje(s) {
+  const nombre     = $('nombre').value.trim();
+  const comentario = $('comentario').value.trim();
+  const propositos = getPropositos();
+  const fn         = firmante.trim() || 'Marcos Vladimir';
+
+  if (!nombre) return null;
+
+  const pn = nombre.split(' ')[0];
+  const s2 = (s * 13.7) % 1;
+  const s3 = (s * 7.3)  % 1;
+  const s4 = (s * 3.1)  % 1;
+
+  const lineas = [];
+
+  // Saludo
+  lineas.push(rnd([
+    `Hola ${pn}, buen día 😊`,
+    `Buenas tardes ${pn}, espero que se encuentre muy bien.`,
+    `Hola ${pn}, ¿cómo está? Espero que todo vaya excelente.`,
+    `Qué tal ${pn}, buen día, espero se encuentre bien.`,
+  ], s));
+
+  lineas.push('');
+
+  // Intro
+  lineas.push(rnd([
+    `Le escribe *${fn}*, su asesor de *Elektra Talleres*. Fue un gusto atenderle hoy.`,
+    `Soy *${fn}*, asesor de *Elektra Talleres*. Muchas gracias por su visita, fue un placer atenderle.`,
+    `Le saluda *${fn}* de *Elektra Talleres*. Gracias por la confianza al visitarnos hoy.`,
+  ], s2));
+
+  lineas.push('');
+
+  // Propósito / comentario personalizado (si hay)
+  if (propositos.length > 0) {
+    const lista = propositos.length === 1
+      ? `*${propositos[0]}*`
+      : `*${propositos.slice(0,-1).join('*, *')}* y *${propositos[propositos.length-1]}*`;
+    lineas.push(`Platicamos de ${lista}. Cuando guste seguimos revisando exactamente qué tiene disponible en su cuenta.`);
+    lineas.push('');
+  } else if (comentario) {
+    lineas.push(`Platicamos de *${comentario.toLowerCase()}* — cuando quiera seguimos viendo las mejores opciones para usted.`);
+    lineas.push('');
+  }
+
+  // Propuesta de valor (3 variantes)
+  const bloques = [
+    [
+      `Quiero que sepa que puede escribirme *directamente por aquí* cuando tenga alguna duda o quiera cotizar algo — sin necesidad de venir a la tienda.`,
+      ``,
+      `Le puedo ayudar con todo esto desde aquí:`,
+      `✅ Cotizar cualquier producto de nuestro catálogo`,
+      `✅ Revisar su disponibilidad de crédito`,
+      `✅ Resolver dudas sobre pagos o plazos`,
+      `✅ Si tiene algún familiar que quiera activar crédito, con gusto lo tramito — solo me comparte sus datos y yo me encargo`,
+    ],
+    [
+      `Recuerde que estoy disponible *por este medio para lo que necesite* — no tiene que venir hasta la sucursal cada vez.`,
+      ``,
+      `Desde aquí puedo ayudarle con:`,
+      `📱 Cotizar cualquier artículo del catálogo`,
+      `💳 Verificar su crédito disponible en cualquier momento`,
+      `❓ Resolver dudas sobre pagos, fechas o plazos`,
+      `👨‍👩‍👧 ¿Tiene algún familiar que quiera crédito? Yo se lo activo — solo me comparte sus datos`,
+    ],
+    [
+      `Mi intención es que cuente con *un contacto directo* para lo que se le ofrezca — sin filas ni viajes innecesarios.`,
+      ``,
+      `Desde aquí puedo:`,
+      `🔍 Cotizarle cualquier artículo del catálogo al instante`,
+      `💰 Decirle exactamente qué crédito tiene disponible`,
+      `📅 Informarle sobre plazos, fechas de pago o cualquier duda`,
+      `🤝 Si algún familiar o conocido quiere crédito, yo se lo gestiono — solo me manda sus datos y yo me encargo`,
+    ],
+  ];
+
+  bloques[Math.floor(s3 * 3) % 3].forEach(l => lineas.push(l));
+
+  lineas.push('');
+
+  // Cierre
+  lineas.push(rnd([
+    `Estoy para servirle, ${pn}. ¡Que tenga un excelente día!`,
+    `Quedo a su disposición cuando lo necesite. ¡Buen día!`,
+    `Cualquier cosa, por aquí estoy. ¡Hasta pronto ${pn}!`,
+    `Un gusto atenderle. Cuando guste, aquí estoy.`,
+  ], s4));
+
+  lineas.push('');
+  lineas.push(`*${fn}*`);
+  lineas.push('📍');
+  lineas.push(MAPS_URL);
+
+  return lineas.join('\n');
+}
+
+function actualizar() {
+  if ($('firmante-custom').style.display !== 'none') {
+    firmante = $('firmante-custom').value.trim() || 'Tu Asesor';
+  }
+
+  const msg    = generarMensaje(seed);
+  const msgEl  = $('msg-text');
+  const emptyEl = $('msg-empty');
+  const actions = $('msg-actions');
+  const charC   = $('char-c');
+
+  if (!msg) {
+    msgEl.style.display   = 'none';
+    emptyEl.style.display = 'block';
+    actions.style.display = 'none';
+    charC.textContent     = '';
+    return;
+  }
+
+  msgEl.textContent     = msg;
+  msgEl.style.display   = 'block';
+  emptyEl.style.display = 'none';
+  actions.style.display = 'grid';
+  charC.textContent     = `${msg.length} car.`;
+
+  const tel = $('telefono').value.replace(/\D/g,'');
+  const num = tel.length >= 10 ? (tel.startsWith('52') ? tel : `52${tel}`) : '';
+  $('btn-wa').href = num
+    ? `https://wa.me/${num}?text=${encodeURIComponent(msg)}`
+    : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+}
+
+function regenerar() {
+  seed = Math.random();
+  actualizar();
+}
+
+function copiar() {
+  const txt = $('msg-text').textContent;
+  if (!txt) return;
+  const ok = () => {
+    const b = $('btn-copy');
+    b.textContent = '✓ Copiado';
+    b.classList.add('ok');
+    setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 2200);
+  };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(ok);
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta); ok();
+  }
+}
+
+actualizar();
+</script>
+</body>
+</html>
